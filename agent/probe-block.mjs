@@ -1,0 +1,14 @@
+import { chromium } from "/home/hatch/workspace/rugrip/node_modules/playwright/index.mjs";
+const u = new URL((process.env.HTTPS_PROXY || "").replace("hatch-egress-proxy", "[fd8b:4f84:7d32:99::1]"));
+const browser = await chromium.launch({ proxy: { server: `${u.protocol}//${u.hostname}:${u.port}`, username: decodeURIComponent(u.username), password: decodeURIComponent(u.password), bypass: "127.0.0.1,localhost" } });
+const page = await browser.newPage();
+const fails = [];
+page.on("requestfailed", (r) => fails.push(r.url().slice(0, 70)));
+await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle", timeout: 60000 });
+await page.waitForTimeout(10000);
+const t = await page.evaluate(() => document.body.innerText);
+const blockLine = t.split("\n").find(l => /Latest block/i.test(l));
+console.log("latest-block line:", blockLine);
+console.log("invoice list loaded:", !t.includes("Loading invoices..."));
+console.log("failed hosts:", [...new Set(fails.map(f => new URL(f).hostname))]);
+await browser.close();

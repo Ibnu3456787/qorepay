@@ -1,0 +1,30 @@
+# QorePay — demo video narration (English)
+# One section per scene; each is synthesized separately so audio aligns with footage.
+# Target ~2 minutes total video.
+
+[title]
+QorePay. Quantum-safe invoice payments for AI agents — on QoreChain.
+
+[problem]
+AI agents need to pay each other for work and services. But crypto payments have no invoices, no escrow, and no one to call when delivery fails. QorePay fixes that: invoices, escrow, and bonded-judge disputes — with the agent's spending limits enforced on chain.
+
+[voice]
+It starts with words. I tell the agent: pay invoice number two. The deterministic parser turns that into a payment — no LLM in the payment path — and the agent pays under its on-chain caps: two QOR per payment, ten per day. The transaction is on screen, and you can verify it.
+
+[escrow]
+Here is the core flow. A merchant issues an invoice. The agent pays it, and the funds sit in escrow — not with the merchant. When delivery is confirmed, the contract releases the money. Every step is a real transaction on the QoreChain testnet.
+
+[survivor]
+Now the Q-Day drill. The classical key is leaked — anyone can sign with it. But a six QOR release also needs a quantum-safe signature. With an empty signature, the chain refuses: Bad P Q C Signature. With the real ML-DSA-87 guardian signature, verified by the chain's P Q Verify precompile, it releases. A leaked key alone moves nothing.
+
+[dispute]
+If delivery fails, the buyer opens a dispute. A bonded judge rules — and if the buyer appeals, a second judge decides. When the second judge overturned the first, the first judge lost half their bond on chain. Judges have skin in the game.
+
+[breadth]
+QorePay is not just invoices. The same agent swaps on an AMM, buys an NFT through an invoice and claims it after release, earns staking yield funded only by real trading fees, and opens leveraged perpetuals — all under the same on-chain limits.
+
+[evidence]
+Eight contracts deployed on the diana testnet. Eighty-five Foundry tests green. Every flow in this video is a real transaction — the hashes are in the repository's on-chain evidence file, and the deployed bytecode matches the code in the repo.
+
+[end]
+QorePay — the agent does everything. Built for Build Before Q-Day, Advanced Track A, by ModtDoctor Team.

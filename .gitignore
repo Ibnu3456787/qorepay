@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+*.env
+!*.env.example
+out/
+cache/
+broadcast/
+lib/forge-std/
+dist/
+demo/clips/
+*.log
+.DS_Store
+keys/

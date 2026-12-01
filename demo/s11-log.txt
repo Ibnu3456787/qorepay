@@ -1,0 +1,17 @@
+  (opened EVM window for MERCHANT: 4186D929304567732F41A51E8B3496AC2A786264BDE3AAD779C7C4C3EC3594C6)
+QorePay.claimRelease: success  tx 0x704ab7af69445815cb84d7f0174665d073b2bf4c41464bff5397913a31dcf167
+  https://explore.qore.network/tx/0x704ab7af69445815cb84d7f0174665d073b2bf4c41464bff5397913a31dcf167
+  (opened EVM window for DEPLOYER: 4BE74657BB08187FD490995B9B2A510544DDB9C8EB8DE59533AF85F505C84442)
+QorePay.finalizeRuling: success  tx 0x439f442e44c503e52fdadaf9be54b55023576cd865518867211fe104d25fdf19
+  https://explore.qore.network/tx/0x439f442e44c503e52fdadaf9be54b55023576cd865518867211fe104d25fdf19
+=== §11 run 2026-12-01T05:44:37Z — items 1-2 done earlier, now item 3 ===
+  (opened EVM window for MERCHANT: 9C06971C1F802675F1A6062E3C4CEB719ED087B3791739891DD407EBF1A896BC)
+QorePay.mintPeriodInvoice: success  tx 0x400e24da10f26eb0ed8914510464e1fb93dc344339dc7379de300be1897d41b4
+  https://explore.qore.network/tx/0x400e24da10f26eb0ed8914510464e1fb93dc344339dc7379de300be1897d41b4
+instruction: "pay invoice #12" => {"action":"pay","invoiceIds":[12]}
+  (opened EVM window for AGENT_SESSION: C37E11D80F81E63951E2BA1F5E8B48A9906E4600A13A484AC771D38FD8C073E9)
+invoice #12 (0.4 QOR to 0x29E9C2074304...): PAID  tx 0x78287bd850a3d5a36dcfda9d825f1925df8d55f359b2be886413d6486f42c52d
+  https://explore.qore.network/tx/0x78287bd850a3d5a36dcfda9d825f1925df8d55f359b2be886413d6486f42c52d
+QorePay.confirmDelivery: success  tx 0x623eea53215e7581a9b5e92817f365111eaef7d21e30973c875c6f4fcce96b02
+  https://explore.qore.network/tx/0x623eea53215e7581a9b5e92817f365111eaef7d21e30973c875c6f4fcce96b02
+=== §11 done 2026-12-01T05:45:34Z ===
