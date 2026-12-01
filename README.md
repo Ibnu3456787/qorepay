@@ -94,3 +94,8 @@ Deployed contracts (testnet `qorechain-diana`, EVM chain 9800):
 
 Testnet-only throwaway accounts. Never commit `.env` or key files. Never
 reuse a testnet key on mainnet. Test QOR has no value.
+
+## Fest submission
+
+Submitted to QoreChain Build Before Q-Day (Advanced Track A: Post-Quantum AI Agents) on 1 Dec 2026.
+Project page: https://build.qorechain.io/p/qorepay-2
