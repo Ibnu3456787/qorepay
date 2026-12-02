@@ -188,7 +188,7 @@ function FundsPanel() {
 }
 
 export function InvoicesPage() {
-  const { data: invoices, isLoading, refresh } = useInvoices();
+  const { data: invoices, isLoading, error, refresh } = useInvoices();
   return (
     <section>
       <h2>Invoices &amp; escrow</h2>
@@ -200,6 +200,8 @@ export function InvoicesPage() {
       </button>
       {isLoading ? (
         <p>Loading invoices…</p>
+      ) : error ? (
+        <p>Could not read invoices from chain 9800: {error.message}</p>
       ) : !invoices || invoices.length === 0 ? (
         <p>{QOREPAY_DEPLOYED ? "No invoices yet." : "No invoices — contract not deployed yet."}</p>
       ) : (

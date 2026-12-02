@@ -76,29 +76,26 @@ export function useInvoices() {
       const ids: bigint[] = [];
       for (let i = 1n; i < next; i++) ids.push(i);
       if (ids.length === 0) return [];
-      const c = client()!;
-      const results = await c.multicall({
-        contracts: ids.map((id) => ({
-          address: QOREPAY_ADDRESS,
-          abi: QOREPAY_ABI,
-          functionName: "invoices",
-          args: [id],
-        })),
-      });
-      return results
-        .map((r, i) => {
-          if (r.status !== "success") return null;
-          const v = r.result as unknown as [
-            bigint, string, string, bigint, bigint, bigint, bigint, `0x${string}`, string, number, bigint,
-          ];
-          return {
-            id: ids[i], merchant: v[1], buyer: v[2], amount: v[3], expiry: v[4],
-            paidAt: v[5], autoReleaseAt: v[6], category: v[7], memo: v[8],
-            status: v[9], subscriptionId: v[10],
-          } satisfies Invoice;
-        })
-        .filter((x): x is Invoice => x !== null)
-        .reverse();
+      // Multicall3 is not deployed on the diana testnet (chain 9800) and the
+      // chain definition carries no multicall3 address, so viem's multicall
+      // throws. Read each invoice with a plain eth_call instead.
+      const settled = await Promise.all(
+        ids.map(async (id) => {
+          try {
+            const v = await read<[
+              bigint, string, string, bigint, bigint, bigint, bigint, `0x${string}`, string, number, bigint,
+            ]>("invoices", [id]);
+            return {
+              id, merchant: v[1], buyer: v[2], amount: v[3], expiry: v[4],
+              paidAt: v[5], autoReleaseAt: v[6], category: v[7], memo: v[8],
+              status: v[9], subscriptionId: v[10],
+            } satisfies Invoice;
+          } catch {
+            return null;
+          }
+        }),
+      );
+      return settled.filter((x): x is Invoice => x !== null).reverse();
     },
     refetchInterval: 15_000,
   });
