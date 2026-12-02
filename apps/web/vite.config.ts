@@ -16,6 +16,9 @@ const proxy = {
 };
 
 export default defineConfig({
+  // Relative asset paths so the same build works at a domain root (Vercel)
+  // and under a project subpath (GitHub Pages: /qorepay/).
+  base: "./",
   plugins: [react()],
   // QorePay: the contract address is read from NEXT_PUBLIC_QOREPAY_ADDRESS
   // (task spec) as well as the Vite-native VITE_QOREPAY_ADDRESS.
