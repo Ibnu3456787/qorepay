@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","rewrites":[{"destination":"https://api-testnet.qore.host/:path*","source":"/lcd-testnet/:path*"},{"destination":"https://api.qore.host/:path*","source":"/lcd-mainnet/:path*"}]}

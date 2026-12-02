@@ -217,6 +217,22 @@ tx `0x400e24da10f26eb0ed8914510464e1fb93dc344339dc7379de300be1897d41b4`
 subscription #1 now periodsPaid 2/3, nextDue 1796107499 (06:44:59 UTC), active.
 Period 3 becomes mintable after nextDue.
 
+Period 3 (2 Dec 2026, final push before the edit window closes): the agent link
+had expired (expiry 1796186568, 2 Dec 04:42:48 UTC), so the buyer re-linked the
+agent first — per-tx 2 QOR, daily 10 QOR, 24h, category caps bills 1 / goods 2,
+tx `0x93e62c303be184a10c3a75f4c8e80bdb12fc6eeb1ed28fae70a3c904f99c08f1`
+(block #11147794, `AgentLinked`). Merchant `mintPeriodInvoice(1)` tx
+`0xd345bf479c620433931fb33e4acacb6f9a8eb88109b75a751f966d76d9058d7f`
+(block #11147806) → invoice #13 (0.4 QOR, bills); agent paid #13 tx
+`0xa710bbcfd10233f9ae32e1498c457f67c977a62f6b732ddb380362531cb6cba6`
+(block #11147820, `InvoicePaid #13, 0.4 QOR`); merchant `confirmDelivery #13`
+(empty PQ sig — 0.4 < 5 QOR threshold) tx
+`0x21c7a5048aaafb11f74d18f88a9dcd1c6a2bc595685c74f6d16af612c43ac87d`
+(block #11147822) emitted `InvoiceReleased(#13, merchant, 0.4 QOR)`.
+Verified on-chain after: invoice #13 status 2 (Released), subscriptionId 1;
+subscription #1 periodsPaid **3/3**, active = false (completed); buyer QorePay
+balance 9.0 QOR. Every step was simulated before broadcast.
+
 ## 9. Hallmark PQ verification
 
 **Independent bytecode verification (done 1 Dec 2026, this machine, no Hallmark code executed).**
