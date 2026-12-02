@@ -10,8 +10,36 @@ Built for **Build Before Q-Day** (QoreChain Association), **Advanced Track A
 
 - Fest: https://build.qorechain.io — deadline **2 Dec 2026 23:59 UTC
   (3 Dec 06:59 WIB)**
+- Project page: https://build.qorechain.io/p/qorepay-2
+- Live demo: https://ibnu3456787.github.io/qorepay/
 - Testnet: `qorechain-diana`, EVM chain id **9800**
 - Licence: MIT
+
+## Try it in 2 minutes
+
+No install, testnet only — test QOR has no value.
+
+1. **Get test QOR.** Open the faucet https://dashboard.qorechain.io/faucet
+   and claim (100 QOR / 24h / account).
+2. **Open the live demo** (link above). It reads the QoreChain diana testnet
+   (EVM chain 9800) directly — you can browse all 13 on-chain invoices,
+   disputes and agent links without connecting a wallet.
+3. **Connect QoreX.** Click Connect and choose QoreX (or any injected
+   wallet). Make sure the network is QoreChain Testnet (9800) and your
+   account has an open EVM window (the demo shows your window status).
+4. **Create an invoice.** As a merchant, register a store name, then create
+   an invoice for a buyer address (amount, category, memo).
+5. **Let the agent pay.** As the buyer, deposit QOR into QorePay, link an
+   agent session key with caps (e.g. 2 QOR per payment, 10 QOR per day),
+   and pay the invoice — the contract refuses anything over the caps.
+6. **Release or dispute.** The merchant confirms delivery to release the
+   escrow, or the buyer opens a dispute and a bonded judge rules (with an
+   appeal window). Releases above 5 QOR additionally need an ML-DSA-87
+   post-quantum guardian signature.
+
+Every step above is already proven on chain — transaction hashes for the
+invoice, escrow, dispute, subscription and Q-Day Survivor flows are in
+`ONCHAIN-EVIDENCE.md`.
 
 ## What makes it different
 
